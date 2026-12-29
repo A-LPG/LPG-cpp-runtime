@@ -394,10 +394,10 @@ namespace std
 				lastpos = 0,
 				thispos;
 
-			while ((thispos = find(needle, lastpos)) != npos)
+			while (!needle.empty() && (thispos = find(needle, lastpos)) != npos)
 			{
 				string::replace(thispos, needle.length(), s);
-				lastpos = thispos + 1;
+				lastpos = thispos + s.length();
 			}
 			return *this;
 		}
@@ -1217,10 +1217,10 @@ namespace std
 				lastpos = 0,
 				thispos;
 
-			while ((thispos = find(needle, lastpos)) != npos)
+			while (!needle.empty() && (thispos = find(needle, lastpos)) != npos)
 			{
 				wstring::replace(thispos, needle.length(), s);
-				lastpos = thispos + 1;
+				lastpos = thispos + s.length();
 			}
 			return *this;
 		}

@@ -31,6 +31,7 @@ endif()
 
 option_if_not_defined(CPPLPG2_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 option_if_not_defined(CPPLPG2_BUILD_EXAMPLES "Build example applications" OFF)
+option_if_not_defined(CPPLPG2_BUILD_TESTS "Build runtime tests" OFF)
 option_if_not_defined(CPPLPG2_ASAN "Build cpplpg2 with address sanitizer" OFF)
 option_if_not_defined(CPPLPG2_MSAN "Build cpplpg2 with memory sanitizer" OFF)
 option_if_not_defined(CPPLPG2_TSAN "Build cpplpg2 with thread sanitizer" OFF)
@@ -124,6 +125,15 @@ if(CPPLPG2_INSTALL)
             )
 endif()
 
+
+if(CPPLPG2_BUILD_TESTS)
+    enable_testing()
+    add_executable(stringex_replace_test tests/stringex_replace.cpp)
+    target_compile_features(stringex_replace_test PRIVATE cxx_std_17)
+    target_link_libraries(stringex_replace_test PRIVATE cpplpg2)
+    add_test(NAME stringex_replace COMMAND stringex_replace_test)
+    set_tests_properties(stringex_replace PROPERTIES TIMEOUT 5)
+endif()
 
 # examples
 if(CPPLPG2_BUILD_EXAMPLES)
